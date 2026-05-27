@@ -65,5 +65,3 @@ export async function deleteNote(id: string): Promise<DeleteNoteResponse> {
 
   return response.data;
 }
-
-console.log(import.meta.env.VITE_NOTEHUB_TOKEN);
