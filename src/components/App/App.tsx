@@ -52,11 +52,11 @@ export default function App() {
         />
 
         {totalPages > 1 && (
-          <Pagination
-            page={page}
+            <Pagination
+            currentPage={page}
             totalPages={totalPages}
-            onPageChange={setPage}
-          />
+            onPageChange={({ selected }) => setPage(selected + 1)}
+            />
         )}
 
         <button

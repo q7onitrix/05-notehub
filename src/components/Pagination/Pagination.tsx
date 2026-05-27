@@ -12,30 +12,27 @@ const ReactPaginate = (
 ).default;
 
 interface PaginationProps {
-  page: number;
+  currentPage: number;
   totalPages: number;
-  onPageChange: (page: number) => void;
+  onPageChange: (selectedItem: { selected: number }) => void;
 }
 
 export default function Pagination({
-  page,
+  currentPage,
   totalPages,
   onPageChange,
 }: PaginationProps) {
   return (
     <ReactPaginate
+      pageCount={totalPages}
+      pageRangeDisplayed={5}
+      marginPagesDisplayed={1}
+      onPageChange={onPageChange}
+      forcePage={currentPage - 1}
       containerClassName={css.pagination}
       activeClassName={css.active}
-      pageClassName={css.page}
-      previousClassName={css.prev}
-      nextClassName={css.next}
-      breakClassName={css.break}
-      disabledClassName={css.disabled}
-      pageCount={totalPages}
-      forcePage={page - 1}
-      onPageChange={(selected) => onPageChange(selected.selected + 1)}
-      previousLabel="←"
       nextLabel="→"
+      previousLabel="←"
     />
   );
 }
